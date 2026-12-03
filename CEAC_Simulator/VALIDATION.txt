@@ -1,0 +1,69 @@
+Independent Python/SciPy reference validation (NOT execution of R app)
+R and Shiny are unavailable in the build environment; embedded R tests remain unexecuted.
+Seed 42; B=100,000 for independent normal/Gamma cases.
+
+Identical strategies:
+ WTP      0: 0.49969
+ WTP   1000: 0.50032
+ WTP  30000: 0.50098
+ WTP 100000: 0.50072
+Cost SD for n=200: 35.286313457810195 (theoretical: 35.35533905932738 )
+SD ratio, n=800 vs n=200: 0.5010449278585879
+
+Non-monotone example, B=40,000:
+ WTP        0: 0.45335
+ WTP     1000: 0.87662
+ WTP    10000: 0.70483
+ WTP 10000000: 0.69285
+
+Paired bootstrap fixture:
+Maximum deviation from y=7*x+3: 7.105427357601002e-15
+
+All independent reference checks passed.
+Static delimiter and output-ID checks also performed. These do not replace R parsing or Shiny runtime testing.
+
+Version 1.1 regression verification
+-----------------------------------
+- Node.js syntax check: embedded input-constraint JavaScript passes.
+- Mocked DOM event tests: Normal/Beta switches, direct input correction,
+  reported means/SDs (0.60/0.50 -> 0.60/0.48; 0.50/0.40 unchanged),
+  boundary means, removing Beta bounds, and a 1001-point mean grid pass.
+- R lexical delimiter check passes; exact tested JavaScript is embedded in app.R.
+- Added base-R self-tests for work-progress monotonicity and unchanged seeded
+  results, the reported scenario, and dynamic Beta bounds. Total: 14 groups.
+- Plot changes verified by source inspection: independent x-axis limits by
+  default, solid blue bars, and exact density included in y-axis scaling.
+Limitations: no R executable or Shiny runtime available. The R tests, plot
+rendering and progress-message delivery in a real browser remain unverified.
+The mocked DOM test is not a real Shiny integration test.
+
+Version 1.2 regression verification
+-----------------------------------
+Independent Python checks mirror the display heuristic and INMB decision rule;
+they do not execute the R implementation. JavaScript was checked with Node.js
+and a mocked DOM, not a live Shiny browser. Two new base-R self-test groups
+cover optional seeding, seed replay, seed bounds and adaptive WTP range.
+R lexical delimiter check: PASS (not an R parser)
+JavaScript syntax: PASS
+UI/output ID linkage: PASS
+Example delta E=.15, delta C=100: automatic max WTP = 2000 EUR/QALY
+  WTP     0.00: strategy 2 = 2.30%
+  WTP   500.00: strategy 2 = 30.77%
+  WTP   666.67: strategy 2 = 49.24%
+  WTP  1000.00: strategy 2 = 82.60%
+  WTP  2000.00: strategy 2 = 99.96%
+Independent reference checks for range, outliers, ties, extreme scales and swapped arms: PASS
+Embedded R test groups: 16
+Mocked browser seed correction: PASS
+Remaining limitations: Rscript and Shiny remain unavailable. Neither the 16
+embedded R test groups nor the Shiny browser rendering and slider synchronization
+have been executed. The lexical checks are not a full R syntax or runtime check.
+
+Version 1.3 source checks
+------------------------
+- Nine guided scenarios remain; non-monotonic example is not selectable.
+- Internal regression fixture retained independently of the scenario list.
+- All 16 test groups retained. Statistical engine before the scenario list
+  unchanged except for the version header.
+- CEAC headings and explanatory text updated.
+- R and Shiny still unavailable; no R runtime tests performed for this update.
